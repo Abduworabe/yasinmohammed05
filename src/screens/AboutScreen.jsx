@@ -61,7 +61,7 @@ export const AboutScreen = () => {
     try {
       await Share.share({
         title,
-        message: `${title}\n${ustaz}\n${course.telegramChannel}\n${course.githubRepoUrl}`,
+        message: `${title}\n${ustaz}`,
       });
     } catch {
       // ignore
@@ -299,16 +299,6 @@ export const AboutScreen = () => {
           <Text style={[styles.infoKey, isDark && styles.textMutedDark]}>{t.teacher}</Text>
           <Text style={[styles.infoVal, isDark && styles.textLight]}>{ustaz}</Text>
         </View>
-
-        <TouchableOpacity
-          style={[styles.linkBtn, { borderColor: palette.primary }]}
-          onPress={() => openUrl(course.telegramChannel)}
-        >
-          <Ionicons name="paper-plane-outline" size={16} color={palette.primary} />
-          <Text style={[styles.linkBtnText, { color: palette.primary }]}>
-            {t.telegramContact}: {course.telegramHandle}
-          </Text>
-        </TouchableOpacity>
       </View>
 
       <Text style={[styles.sectionTitle, isDark && styles.textLight, isRTL && { textAlign: 'right' }]}>
@@ -331,22 +321,6 @@ export const AboutScreen = () => {
         >
           <Ionicons name="paper-plane-outline" size={18} color={palette.primary} />
           <Text style={[styles.actionLabel, isDark && styles.textLight]}>https://t.me/UmmahTechEthiopia</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.actionItem, isRTL && styles.rtlRow]}
-          onPress={() => openUrl(course.githubRepoUrl)}
-        >
-          <Ionicons name="logo-github" size={18} color={palette.primary} />
-          <Text style={[styles.actionLabel, isDark && styles.textLight]}>{t.githubRepo}</Text>
-        </TouchableOpacity>
-
-        <TouchableOpacity
-          style={[styles.actionItem, isRTL && styles.rtlRow]}
-          onPress={() => openUrl(course.hfDatasetUrl)}
-        >
-          <Ionicons name="cloud-outline" size={18} color={palette.primary} />
-          <Text style={[styles.actionLabel, isDark && styles.textLight]}>{t.hfDataset}</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -436,17 +410,6 @@ const styles = StyleSheet.create({
   infoRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 10, paddingTop: 4 },
   infoKey: { fontSize: 12.5, fontWeight: '600', color: '#64748B' },
   infoVal: { flex: 1, fontSize: 12.5, fontWeight: '800', color: '#0F172A', textAlign: 'right' },
-  linkBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    paddingVertical: 10,
-    borderRadius: 12,
-    borderWidth: 1.3,
-    marginTop: 4,
-  },
-  linkBtnText: { fontSize: 13, fontWeight: '800' },
   devHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 4 },
   devBadge: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   devName: { fontSize: 14.5, fontWeight: '900', color: '#0F172A' },

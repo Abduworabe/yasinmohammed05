@@ -27,10 +27,6 @@ export const COURSE = {
   pdfSizeMB: 20.8,
   totalDurationLabel: '83h 26m',
   totalAudioSizeLabel: '1.85 GB',
-  telegramChannel: 'https://t.me/yasinmohammed05',
-  telegramHandle: '@yasinmohammed05',
-  githubRepoUrl: 'https://github.com/Abduworabe/yasinmohammed05',
-  hfDatasetUrl: 'https://huggingface.co/datasets/Mobile101le/ad-da-wad-dawa-media',
   palette: {
     primary: '#059669',
     primaryDark: '#022C22',

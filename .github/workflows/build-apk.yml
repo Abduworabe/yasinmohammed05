@@ -101,8 +101,8 @@ jobs:
           make_latest: true
           files: staged_apks/*.apk
           body: |
-            Standalone Android APK for **Ad-Da' wad-Dawa' (Part 1)** taught by **Ustaz Yasin Mohammed Abu Yusra Al-Mersiy (`@yasinmohammed05`)**.
+            Standalone Android APK for **Ad-Da' wad-Dawa' (Part 1)** taught by **Ustaz Yasin Mohammed Abu Yusra Al-Mersiy**.
 
             - **Bundled 100% Offline Kitab PDF**: Complete 600-page *Al-Jawab Al-Kafi / Ad-Da' wad-Dawa'* (`20.8 MB`) with built-in offline vertical page reader, Paper/Sepia/Night reading modes, zoom, page jump (`1–600`), plus external PDF open & share.
-            - **130 Audio Lessons (`83h 26m`)**: Stream directly or download individual/all lessons for 100% offline listening from `Mobile101le/ad-da-wad-dawa-media`.
+            - **130 Audio Lessons (`83h 26m`)**: Stream directly or download individual/all lessons for 100% offline listening.
             - **Trilingual UI**: Amharic (`አማርኛ`), Arabic (`العربية`), and English with full RTL & Dark/Light theme support.
