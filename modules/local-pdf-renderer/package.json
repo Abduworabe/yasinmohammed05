@@ -1,0 +1,6 @@
+{
+  "name": "local-pdf-renderer",
+  "version": "1.0.0",
+  "description": "Offline Android PdfRenderer module for rendering bundled Kitab PDF pages on demand",
+  "main": "index.js"
+}

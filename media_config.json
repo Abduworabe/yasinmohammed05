@@ -1,0 +1,6 @@
+{
+  "cdnBaseUrl": "https://huggingface.co/datasets/Mobile101le/ad-da-wad-dawa-media/resolve/main",
+  "hfRepo": "Mobile101le/ad-da-wad-dawa-media",
+  "minSupportedVersion": "1.0.0",
+  "notes": "Public Hugging Face dataset URL serving the 130 Ad-Da wad-Dawa audio lessons. Edit and push to GitHub main to update installed APKs remotely."
+}

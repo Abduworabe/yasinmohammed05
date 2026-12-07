@@ -1,0 +1,108 @@
+name: Build & Release Android APK
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-apk:
+    name: Build Ad-Da wad-Dawa Part 1 APK
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: "temurin"
+          java-version: "21"
+
+      - name: Accept Android SDK licenses
+        run: |
+          SDKMANAGER=$(command -v sdkmanager || echo "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager")
+          if [ -x "$SDKMANAGER" ]; then
+            yes | "$SDKMANAGER" --licenses > /dev/null 2>&1 || true
+          fi
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify ESLint passes
+        run: ./node_modules/.bin/eslint .
+
+      - name: Run Expo Android Prebuild
+        run: CI=1 npx expo prebuild --platform android
+
+      - name: Configure Gradle memory and mobile architectures
+        working-directory: android
+        run: |
+          if grep -q "^org.gradle.jvmargs=" gradle.properties; then
+            sed -i 's/^org\.gradle\.jvmargs=.*/org.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=768m/' gradle.properties
+          else
+            echo 'org.gradle.jvmargs=-Xmx3072m -XX:MaxMetaspaceSize=768m' >> gradle.properties
+          fi
+          if grep -q "^reactNativeArchitectures=" gradle.properties; then
+            sed -i 's/^reactNativeArchitectures=.*/reactNativeArchitectures=armeabi-v7a,arm64-v8a/' gradle.properties
+          else
+            echo 'reactNativeArchitectures=armeabi-v7a,arm64-v8a' >> gradle.properties
+          fi
+
+      - name: Read app version metadata
+        run: |
+          APP_VERSION=$(node -p "require('./app.json').expo.version || '1.0.0'")
+          echo "APP_VERSION=${APP_VERSION}" >> "$GITHUB_ENV"
+
+      - name: Build release APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon --max-workers=2
+
+      - name: Stage release APK
+        run: |
+          mkdir -p staged_apks
+          cp "android/app/build/outputs/apk/release/app-release.apk" "staged_apks/Ad-Da-Wad-Dawa-Part1-v${{ env.APP_VERSION }}.apk"
+          ls -lh staged_apks/
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ad-da-wad-dawa-part1-apk
+          path: staged_apks/*.apk
+          if-no-files-found: error
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/v') && github.ref_name || format('v{0}', env.APP_VERSION) }}
+          name: "Ad-Da' wad-Dawa' (Part 1) v${{ env.APP_VERSION }}"
+          make_latest: true
+          files: staged_apks/*.apk
+          body: |
+            Standalone Android APK for **Ad-Da' wad-Dawa' (Part 1)** taught by **Ustaz Yasin Mohammed Abu Yusra Al-Mersiy (`@yasinmohammed05`)**.
+
+            - **Bundled 100% Offline Kitab PDF**: Complete 600-page *Al-Jawab Al-Kafi / Ad-Da' wad-Dawa'* (`20.8 MB`) with built-in offline vertical page reader, Paper/Sepia/Night reading modes, zoom, page jump (`1–600`), plus external PDF open & share.
+            - **130 Audio Lessons (`83h 26m`)**: Stream directly or download individual/all lessons for 100% offline listening from `Mobile101le/ad-da-wad-dawa-media`.
+            - **Trilingual UI**: Amharic (`አማርኛ`), Arabic (`العربية`), and English with full RTL & Dark/Light theme support.

@@ -1,0 +1,34 @@
+{
+  "name": "ad-da-wad-dawa-part1",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo run:android",
+    "ios": "expo run:ios",
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "export-hf": "python scripts/prepare_and_upload_hf.py --export-only"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "^15.0.2",
+    "expo": "~58.0.26",
+    "expo-asset": "~58.0.21",
+    "expo-audio": "~58.0.12",
+    "expo-build-properties": "~58.0.12",
+    "expo-file-system": "~58.0.15",
+    "expo-font": "~58.0.12",
+    "expo-intent-launcher": "~58.0.3",
+    "expo-modules-core": "~58.1.0",
+    "expo-sharing": "~58.0.24",
+    "expo-status-bar": "~58.0.5",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1"
+  },
+  "devDependencies": {
+    "eslint": "^9.0.0",
+    "eslint-config-expo": "~58.0.4"
+  },
+  "private": true
+}

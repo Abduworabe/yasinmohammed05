@@ -1,0 +1,28 @@
+# Raw source and large Hugging Face media dataset export (excluded from Git; push hf_dataset_export/ to Hugging Face)
+hf_dataset_export/
+APK_Releases/
+*.apk
+
+# Dependencies & Expo/React Native generated folders
+node_modules/
+/android/
+/ios/
+modules/*/android/build/
+modules/*/android/.gradle/
+modules/*/android/.cxx/
+.expo/
+dist/
+web-build/
+.verify_dist/
+.venv/
+__pycache__/
+
+# Logs, secrets, OS junk
+npm-debug.*
+yarn-debug.*
+yarn-error.*
+*.log
+.env
+.env*.local
+.DS_Store
+Thumbs.db
